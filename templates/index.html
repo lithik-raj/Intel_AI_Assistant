@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Intel AI Assistant</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        🤖 Intel AI
+    </div>
+
+    <a href="/clear" class="clear-btn">
+        🗑 Clear Chat
+    </a>
+
+    <div class="history">
+
+        {% if chat_history %}
+
+            {% for chat in chat_history %}
+
+            <div class="history-item">
+
+                💬 {{ chat.user[:25] }}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="history-item">
+
+                💬 New Chat
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+
+        ⚡ Intel AI Assistant
+
+    </div>
+
+    <div class="chat-container">
+
+        {% if chat_history %}
+
+            {% for chat in chat_history %}
+
+            <div class="user-msg">
+
+                <strong>🧑 You</strong><br>
+
+                {{ chat.user }}
+
+            </div>
+
+            <div class="bot-msg">
+
+                <strong>🤖 Intel AI</strong><br>
+
+                {{ chat.bot }}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+        <div class="welcome">
+
+            <h1>🚀 Welcome to Intel AI</h1>
+
+            <p>
+
+                Ask coding, AI, ML,
+                science or general questions.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <form action="/chat"
+    method="POST"
+    id="chatForm">
+
+        <div class="input-area">
+
+            <input
+            type="text"
+            name="message"
+            placeholder="Message Intel AI..."
+            required>
+
+            <button type="submit">
+
+                ➤
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div id="loading">
+
+    <div class="typing">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <p>
+
+        🤖 Intel AI is thinking...
+
+    </p>
+
+</div>
+
+<script>
+
+document
+.getElementById("chatForm")
+.addEventListener("submit", function(){
+
+document
+.getElementById("loading")
+.style.display="flex";
+
+});
+
+</script>
+
+</body>
+
+</html>

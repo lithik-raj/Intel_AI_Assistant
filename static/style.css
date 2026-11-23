@@ -1,0 +1,184 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0a0a0a;
+height:100vh;
+display:flex;
+color:white;
+overflow:hidden;
+}
+
+.sidebar{
+width:260px;
+background:#111111;
+border-right:1px solid #00ffff40;
+padding:20px;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#00ffff;
+margin-bottom:25px;
+text-shadow:0 0 10px cyan;
+}
+
+.clear-btn{
+display:block;
+text-align:center;
+padding:12px;
+text-decoration:none;
+background:#ff4444;
+color:white;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.history{
+overflow-y:auto;
+height:75vh;
+}
+
+.history-item{
+padding:12px;
+margin-bottom:10px;
+background:#1b1b1b;
+border-radius:10px;
+cursor:pointer;
+overflow:hidden;
+white-space:nowrap;
+text-overflow:ellipsis;
+}
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+.header{
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+background:#101010;
+border-bottom:1px solid #00ffff30;
+color:#00ffff;
+text-shadow:0 0 10px cyan;
+}
+
+.chat-container{
+flex:1;
+padding:30px;
+overflow-y:auto;
+scroll-behavior:smooth;
+}
+
+.user-msg{
+background:#005c4b;
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+margin-left:auto;
+max-width:75%;
+}
+
+.bot-msg{
+background:#202123;
+padding:15px;
+border-radius:15px;
+margin-bottom:25px;
+max-width:75%;
+}
+
+.welcome{
+text-align:center;
+margin-top:150px;
+}
+
+.welcome h1{
+font-size:42px;
+color:#00ffff;
+text-shadow:0 0 15px cyan;
+}
+
+.welcome p{
+margin-top:15px;
+font-size:18px;
+color:#cccccc;
+}
+
+.input-area{
+display:flex;
+padding:20px;
+background:#111111;
+border-top:1px solid #00ffff30;
+}
+
+.input-area input{
+flex:1;
+padding:16px;
+border:none;
+border-radius:12px;
+background:#202123;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+.input-area button{
+margin-left:10px;
+padding:16px 24px;
+border:none;
+border-radius:12px;
+background:#00ffff;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+}
+
+#loading{
+display:none;
+position:fixed;
+bottom:100px;
+left:55%;
+transform:translateX(-50%);
+flex-direction:column;
+align-items:center;
+}
+
+.typing{
+display:flex;
+gap:5px;
+}
+
+.typing span{
+width:10px;
+height:10px;
+background:#00ffff;
+border-radius:50%;
+animation:bounce 0.8s infinite;
+}
+
+.typing span:nth-child(2){
+animation-delay:0.2s;
+}
+
+.typing span:nth-child(3){
+animation-delay:0.4s;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
