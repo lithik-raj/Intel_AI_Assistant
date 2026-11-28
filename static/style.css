@@ -87,6 +87,8 @@ border-radius:15px;
 margin-bottom:15px;
 margin-left:auto;
 max-width:75%;
+white-space:pre-wrap;
+line-height:1.5;
 }
 
 .bot-msg{
@@ -95,6 +97,8 @@ padding:15px;
 border-radius:15px;
 margin-bottom:25px;
 max-width:75%;
+white-space:pre-wrap;
+line-height:1.55;
 }
 
 .welcome{
