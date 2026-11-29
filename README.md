@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/lithik-raj/Intel_AI_Assistant"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repo" /></a>
   <a href="https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Intel_AI_Assistant"><img src="https://img.shields.io/badge/Deploy%20with-Vercel-black?style=for-the-badge&logo=vercel" alt="Deploy on Vercel" /></a>
-  <a href="https://intel-ai-assistant-lithik-raj.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Vercel%20Production-00ffc8?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
+  <a href="https://intel-ai-assistant.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Vercel%20Production-00ffc8?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License: MIT" />
 </p>
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | 🐙 **GitHub Repository** | [github.com/lithik-raj/Intel_AI_Assistant](https://github.com/lithik-raj/Intel_AI_Assistant) | Source repository and conversational interface |
 | ⚡ **Vercel 1-Click Deploy** | [Deploy to Vercel](https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Intel_AI_Assistant) | Zero-config serverless cloud deployment |
-| 🌐 **Vercel Live Application** | [intel-ai-assistant-lithik-raj.vercel.app](https://intel-ai-assistant-lithik-raj.vercel.app) | Live interactive AI conversational agent |
+| 🌐 **Vercel Live Application** | [intel-ai-assistant-lithik-raj.vercel.app](https://intel-ai-assistant.vercel.app) | Live interactive AI conversational agent |
 
 ---
 
@@ -42,7 +42,7 @@ The application utilizes an asynchronous conversational backend connected to **G
 
 - **Stateful Conversational History**: Preserves message exchanges throughout the interactive session.
 - **Resilient Fallback Handling**: Built-in timeout guards and API error recovery.
-- **Glassmorphism Chat UI**: Fluid message bubbling with clear-history functionality.
+- **Daylight Editorial Chat UI**: Fluid message bubbling with clear-history functionality.
 - **Vercel Serverless Optimized**: Powered by `@vercel/python` WSGI gateway for sub-second cold starts.
 
 ---
