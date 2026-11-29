@@ -10,6 +10,9 @@ content="width=device-width, initial-scale=1.0">
 
 <title>Intel AI Assistant</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet"
 href="{{ url_for('static', filename='style.css') }}">
 
@@ -20,13 +23,16 @@ href="{{ url_for('static', filename='style.css') }}">
 <div class="sidebar">
 
     <div class="logo">
-        🤖 Intel AI
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+        <span>Intel Assistant</span>
     </div>
 
     <a href="/clear" class="clear-btn">
-        🗑 Clear Chat
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        <span>New session</span>
     </a>
 
+    <div class="sidebar-label">Recent sessions</div>
     <div class="history">
 
         {% if chat_history %}
@@ -34,9 +40,8 @@ href="{{ url_for('static', filename='style.css') }}">
             {% for chat in chat_history %}
 
             <div class="history-item">
-
-                💬 {{ chat.user[:25] }}
-
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>{{ chat.user[:25] }}</span>
             </div>
 
             {% endfor %}
@@ -44,9 +49,8 @@ href="{{ url_for('static', filename='style.css') }}">
         {% else %}
 
             <div class="history-item">
-
-                💬 New Chat
-
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>New conversation</span>
             </div>
 
         {% endif %}
@@ -58,9 +62,8 @@ href="{{ url_for('static', filename='style.css') }}">
 <div class="main">
 
     <div class="header">
-
-        ⚡ Intel AI Assistant
-
+        <span>Intel Assistant</span>
+        <span class="header-meta">LLM Inference Workbench</span>
     </div>
 
     <div class="chat-container">
@@ -70,19 +73,13 @@ href="{{ url_for('static', filename='style.css') }}">
             {% for chat in chat_history %}
 
             <div class="user-msg">
-
-                <strong>🧑 You</strong><br>
-
+                <span class="msg-role">You</span><br>
                 {{ chat.user }}
-
             </div>
 
             <div class="bot-msg">
-
-                <strong>🤖 Intel AI</strong><br>
-
+                <span class="msg-role">Intel Assistant</span><br>
                 {{ chat.bot }}
-
             </div>
 
             {% endfor %}
@@ -90,20 +87,18 @@ href="{{ url_for('static', filename='style.css') }}">
         {% else %}
 
         <div class="welcome">
-
-            <h1>🚀 Welcome to Intel AI</h1>
-
+            <h1>Engineering and AI assistant</h1>
             <p>
-
-                Ask coding, AI, ML,
-                science or general questions.
-
+                Ask coding, architecture, machine learning, or general technical questions.
             </p>
-
         </div>
 
         {% endif %}
 
+    </div>
+
+    <div id="loading">
+        <span>Generating response</span>
     </div>
 
     <form action="/chat"
@@ -115,36 +110,17 @@ href="{{ url_for('static', filename='style.css') }}">
             <input
             type="text"
             name="message"
-            placeholder="Message Intel AI..."
+            placeholder="Ask a question"
             required>
 
             <button type="submit">
-
-                ➤
-
+                <span>Send</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
             </button>
 
         </div>
 
     </form>
-
-</div>
-
-<div id="loading">
-
-    <div class="typing">
-
-        <span></span>
-        <span></span>
-        <span></span>
-
-    </div>
-
-    <p>
-
-        🤖 Intel AI is thinking...
-
-    </p>
 
 </div>
 
@@ -160,9 +136,10 @@ function appendMessage(role, label, text) {
   if (welcome) welcome.remove();
   const div = document.createElement("div");
   div.className = role === "user" ? "user-msg" : "bot-msg";
-  const strong = document.createElement("strong");
-  strong.textContent = label;
-  div.appendChild(strong);
+  const tag = document.createElement("span");
+  tag.className = "msg-role";
+  tag.textContent = label;
+  div.appendChild(tag);
   div.appendChild(document.createElement("br"));
   div.appendChild(document.createTextNode(text));
   container.appendChild(div);
@@ -171,10 +148,10 @@ function appendMessage(role, label, text) {
   if (role === "user") {
     const hist = document.querySelector(".history");
     const first = hist.querySelector(".history-item");
-    if (first && first.textContent.includes("New Chat")) first.remove();
+    if (first && first.textContent.includes("New conversation")) first.remove();
     const item = document.createElement("div");
     item.className = "history-item";
-    item.textContent = "💬 " + text.slice(0, 25);
+    item.textContent = text.slice(0, 25);
     hist.appendChild(item);
   }
 }
@@ -237,7 +214,7 @@ document.getElementById("chatForm").addEventListener("submit", async function(e)
   const loading = document.getElementById("loading");
   loading.style.display = "flex";
   input.value = "";
-  appendMessage("user", "🧑 You", msg);
+  appendMessage("user", "You", msg);
 
   let reply = "";
   let savedServerSide = false;
@@ -285,7 +262,7 @@ document.getElementById("chatForm").addEventListener("submit", async function(e)
     }).catch(() => {});
   }
 
-  appendMessage("bot", "🤖 Intel AI", reply);
+  appendMessage("bot", "Intel Assistant", reply);
   loading.style.display = "none";
 });
 </script>
