@@ -433,18 +433,22 @@ def synthesize_tts_mp3(text, lang_code):
     audio_parts = []
     for chunk in chunks:
         fetched = b""
-        for _ in range(2):
+        tts_headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://translate.google.com/",
+        }
+        for client_id in ["tw-ob", "gtx"]:
             try:
                 resp = requests.get(
                     "https://translate.google.com/translate_tts",
                     params={
                         "ie": "UTF-8",
-                        "client": "tw-ob",
+                        "client": client_id,
                         "tl": tl,
                         "q": chunk,
                         "ttsspeed": "1.0",
                     },
-                    headers=BROWSER_HEADERS,
+                    headers=tts_headers,
                     timeout=6,
                 )
                 if resp.ok and resp.content and len(resp.content) > 100:
