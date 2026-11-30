@@ -1,6 +1,6 @@
 # Intel AI Assistant
 
-Conversational engineering and AI workbench powered by **Flask** and **OpenRouter / Hugging Face Spaces** with multi-turn thread history, automatic topic title prediction, and local plus server session persistence.
+Multimodal engineering and AI assistant powered by **Flask**, **OpenRouter / Hugging Face Spaces**, **OpenStreetMap**, **Wikimedia Commons / Openverse**, **Live RSS News Feeds**, and **Multilingual Speech Synthesis** with single-thread auto-topic Session History.
 
 - **Live Application:** [https://intel-ai-assistant.vercel.app](https://intel-ai-assistant.vercel.app)
 - **Source Repository:** [https://github.com/lithik-raj/Intel_AI_Assistant](https://github.com/lithik-raj/Intel_AI_Assistant)
@@ -19,13 +19,34 @@ Conversational engineering and AI workbench powered by **Flask** and **OpenRoute
 
 ---
 
-## Features & Architecture
+## Key Capabilities
 
-- **Single-Entry Multi-Turn Thread History**: Groups all turns of an active conversation under a single sidebar thread rather than duplicating individual prompts.
-- **Automatic Topic Prediction (`POST /api/topic`)**: Generates and refines concise thread titles (for example, `Intel Core & NPU Architecture` or `Python Flask Debugging`) across turns in both Flask and the browser fallback predictor.
-- **Thread Persistence & Restoration**: Persists multiple conversation threads in browser `localStorage` and synchronizes the active thread with the Flask session (`/api/session/restore`, `/api/chat/start`, `/api/chat/save`, `/clear`).
-- **Daylight Workbench UI**: Crisp white main canvas (`#ffffff`) with a subtle slate rail (`#f5f7fa`) and `IBM Plex Sans` + `IBM Plex Mono` typography.
-- **Resilient Inference Routing**: Supports OpenRouter (`OPENROUTER_API_KEY`), Hugging Face Gradio Spaces, AI Horde async polling, and local technical fallbacks.
+- **Real Place, Hotel & Landmark Lookup**: Queries OpenStreetMap Nominatim coordinates/tiles, Wikipedia, Wikimedia Commons, and Openverse with a secure `/api/image-proxy` helper. Renders verified public photos when found, plus a verified OpenStreetMap street map card and clickable Google Maps / web image lookup links.
+- **Study Material & Architecture Diagrams**: Generates inline publication-style SVG diagrams directly inside chat bubbles (`Neural Network & Backpropagation Workflow`, `Transformer Self-Attention`, `CNN Pipeline`, `RAG Pipeline`, and adaptive topic-to-flowchart generation) alongside curated documentation and study links, with 1-click SVG download.
+- **AI Image Generation (`/api/generate-image`)**: Synthesizes AI illustrations and visual concepts via Hugging Face FLUX.1-schnell / Stable Diffusion 3.5 Turbo (with Pollinations and SVG fallback).
+- **Live News Visuals & Headlines**: Aggregates real headlines, summaries, thumbnails, and publisher links from BBC News, Bing News RSS, and Google News RSS.
+- **Multilingual Voice Reply System (`/api/tts`)**: Supports **Auto-Detect**, **English**, **Tamil (`தமிழ்`)**, **Hindi (`हिन्दी`)**, **Malayalam (`മലയാളம்`)**, and **Kannada (`ಕನ್ನಡ`)** with native-script responses, server-side chunked `audio/mpeg` synthesis, **Speak / Pause / Replay** buttons on every assistant reply, **Auto-speak** toggle, and automatic browser `speechSynthesis` fallback.
+- **Single-Thread Multi-Turn Session History**: Groups multi-turn conversations under one automatically predicted topic (`POST /api/topic`) persisted in browser `localStorage` and synchronized with Flask sessions (`/api/session/restore`, `/api/chat/start`, `/api/chat/save`, `/clear`).
+- **Crisp Daylight Workbench UI**: Pure `#ffffff` canvas with `#f5f7fa` history rail and `IBM Plex Sans` + `IBM Plex Mono` typography.
+
+---
+
+## API Routes
+
+| Route | Method | Purpose |
+|---|---|---|
+| `/` | `GET` | Render the multimodal chat workbench |
+| `/api/chat/start` | `POST` | Intent classification, multimodal dispatch, or async LLM job start |
+| `/api/chat` | `POST` | Synchronous multimodal and text Q&A endpoint |
+| `/api/chat/status/<job_id>` | `GET` | Poll async AI Horde text generation status |
+| `/api/chat/save` | `POST` | Persist completed turns in the Flask session |
+| `/api/topic` | `POST` | Predict a concise topic title for multi-turn conversation history |
+| `/api/session/restore` | `POST` | Synchronize a `localStorage` thread into Flask session state |
+| `/api/image-proxy` | `GET` | SSRF-safe proxy for OSM tiles, news thumbnails, and place photos |
+| `/api/generate-image` | `GET`, `POST` | Synthesize AI images with SVG fallback |
+| `/api/tts` | `GET`, `POST` | Synthesize fluent multilingual `audio/mpeg` speech (`en`, `ta`, `hi`, `ml`, `kn`) |
+| `/clear` | `GET`, `POST` | Clear the active server session |
+| `/health` | `GET` | Health check endpoint |
 
 ---
 
@@ -43,7 +64,7 @@ venv\Scripts\activate
 # macOS/Linux:
 source venv/bin/activate
 
-# 3. Install dependencies
+# 3. Install lightweight dependencies
 pip install -r requirements.txt
 
 # 4. Run application
