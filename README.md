@@ -1,53 +1,35 @@
-# 🤖 Intel AI Assistant — Intelligent Conversational Bot
+# Intel AI Assistant
 
-<p align="center">
-  <strong>Fast, Responsive AI Chatbot powered by OpenRouter GPT-4o-mini and Flask Serverless Architecture.</strong>
-</p>
+Conversational engineering and AI workbench powered by **Flask** and **OpenRouter / Hugging Face Spaces** with multi-turn thread history, automatic topic title prediction, and local plus server session persistence.
 
-<p align="center">
-  <a href="https://github.com/lithik-raj/Intel_AI_Assistant"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repo" /></a>
-  <a href="https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Intel_AI_Assistant"><img src="https://img.shields.io/badge/Deploy%20with-Vercel-black?style=for-the-badge&logo=vercel" alt="Deploy on Vercel" /></a>
-  <a href="https://intel-ai-assistant.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Vercel%20Production-00ffc8?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License: MIT" />
-</p>
+- **Live Application:** [https://intel-ai-assistant.vercel.app](https://intel-ai-assistant.vercel.app)
+- **Source Repository:** [https://github.com/lithik-raj/Intel_AI_Assistant](https://github.com/lithik-raj/Intel_AI_Assistant)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Flask-3.x-000000?style=flat-square&logo=flask&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenRouter-GPT--4o--mini-10A37F?style=flat-square&logo=openai&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vercel-Serverless-000000?style=flat-square&logo=vercel&logoColor=white" />
-</p>
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Intel_AI_Assistant)
 
 ---
 
-## 📌 Live Deployments & Quick Links
+## Live Deployments & Links
 
 | Resource | Direct Link | Description |
 |---|---|---|
-| 🐙 **GitHub Repository** | [github.com/lithik-raj/Intel_AI_Assistant](https://github.com/lithik-raj/Intel_AI_Assistant) | Source repository and conversational interface |
-| ⚡ **Vercel 1-Click Deploy** | [Deploy to Vercel](https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Intel_AI_Assistant) | Zero-config serverless cloud deployment |
-| 🌐 **Vercel Live Application** | [intel-ai-assistant-lithik-raj.vercel.app](https://intel-ai-assistant.vercel.app) | Live interactive AI conversational agent |
+| GitHub Repository | [github.com/lithik-raj/Intel_AI_Assistant](https://github.com/lithik-raj/Intel_AI_Assistant) | Source repository and Flask web interface |
+| Vercel Live Demo | [intel-ai-assistant.vercel.app](https://intel-ai-assistant.vercel.app) | Production serverless deployment |
+| Vercel 1-Click Deploy | [Deploy to Vercel](https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Intel_AI_Assistant) | Serverless Python deployment |
 
 ---
 
-## 📖 Project Overview
+## Features & Architecture
 
-**Intel AI Assistant** is an intelligent conversational agent engineered to deliver rapid, context-aware answers to user queries across technical inquiries, machine learning concepts, hardware architecture, and software development. 
-
-The application utilizes an asynchronous conversational backend connected to **GPT-4o-mini** via the **OpenRouter API**, wrapped in a clean, modern **Flask** web interface and deployed to **Vercel Serverless**.
-
----
-
-## ✨ Features & Architecture
-
-- **Stateful Conversational History**: Preserves message exchanges throughout the interactive session.
-- **Resilient Fallback Handling**: Built-in timeout guards and API error recovery.
-- **Daylight Editorial Chat UI**: Fluid message bubbling with clear-history functionality.
-- **Vercel Serverless Optimized**: Powered by `@vercel/python` WSGI gateway for sub-second cold starts.
+- **Single-Entry Multi-Turn Thread History**: Groups all turns of an active conversation under a single sidebar thread rather than duplicating individual prompts.
+- **Automatic Topic Prediction (`POST /api/topic`)**: Generates and refines concise thread titles (for example, `Intel Core & NPU Architecture` or `Python Flask Debugging`) across turns in both Flask and the browser fallback predictor.
+- **Thread Persistence & Restoration**: Persists multiple conversation threads in browser `localStorage` and synchronizes the active thread with the Flask session (`/api/session/restore`, `/api/chat/start`, `/api/chat/save`, `/clear`).
+- **Daylight Workbench UI**: Crisp white main canvas (`#ffffff`) with a subtle slate rail (`#f5f7fa`) and `IBM Plex Sans` + `IBM Plex Mono` typography.
+- **Resilient Inference Routing**: Supports OpenRouter (`OPENROUTER_API_KEY`), Hugging Face Gradio Spaces, AI Horde async polling, and local technical fallbacks.
 
 ---
 
-## 🚀 Local Installation & Setup
+## Local Installation & Setup
 
 ```bash
 # 1. Clone repository
@@ -71,16 +53,16 @@ python app.py
 
 ---
 
-## ☁️ Deploy to Vercel
+## Deploy to Vercel
 
-1. Push this repository to GitHub: `https://github.com/lithik-raj/Intel_AI_Assistant`
-2. Open **[vercel.com/new](https://vercel.com/new)**
-3. Select `Intel_AI_Assistant` and click **Deploy**.
-4. The deployment automatically provisions Python serverless lambdas via `vercel.json`.
+1. Push updates to `https://github.com/lithik-raj/Intel_AI_Assistant`.
+2. Open **[vercel.com/new](https://vercel.com/new)** and select `Intel_AI_Assistant`.
+3. Optionally configure `OPENROUTER_API_KEY` and `FLASK_SECRET_KEY` in Vercel environment variables.
+4. Deploy using `vercel.json` and `api/index.py`.
 
 ---
 
-## 📄 License & Author
+## License & Author
 
 - **Author**: [Lithik Raj](https://github.com/lithik-raj)
 - **License**: [MIT](LICENSE)

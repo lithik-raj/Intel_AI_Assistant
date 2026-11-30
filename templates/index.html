@@ -2,272 +2,699 @@
 <html lang="en">
 
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Intel AI Assistant</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet"
-href="{{ url_for('static', filename='style.css') }}">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intel AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-<div class="sidebar">
-
+  <aside class="sidebar" id="sidebar">
     <div class="logo">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
-        <span>Intel Assistant</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+      <span>Intel Assistant</span>
     </div>
 
-    <a href="/clear" class="clear-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-        <span>New session</span>
+    <a href="/clear" class="clear-btn" id="newSessionBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      <span>New session</span>
     </a>
 
-    <div class="sidebar-label">Recent sessions</div>
-    <div class="history">
-
-        {% if chat_history %}
-
-            {% for chat in chat_history %}
-
-            <div class="history-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>{{ chat.user[:25] }}</span>
-            </div>
-
-            {% endfor %}
-
-        {% else %}
-
-            <div class="history-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>New conversation</span>
-            </div>
-
-        {% endif %}
-
+    <div class="sidebar-header-row">
+      <span class="sidebar-label">History</span>
+      <span class="sidebar-count" id="threadCount">0 threads</span>
     </div>
 
-</div>
-
-<div class="main">
-
-    <div class="header">
-        <span>Intel Assistant</span>
-        <span class="header-meta">LLM Inference Workbench</span>
-    </div>
-
-    <div class="chat-container">
-
-        {% if chat_history %}
-
-            {% for chat in chat_history %}
-
-            <div class="user-msg">
-                <span class="msg-role">You</span><br>
-                {{ chat.user }}
-            </div>
-
-            <div class="bot-msg">
-                <span class="msg-role">Intel Assistant</span><br>
-                {{ chat.bot }}
-            </div>
-
-            {% endfor %}
-
-        {% else %}
-
-        <div class="welcome">
-            <h1>Engineering and AI assistant</h1>
-            <p>
-                Ask coding, architecture, machine learning, or general technical questions.
-            </p>
-            <span class="kbd-hint">Press Enter to send</span>
+    <div class="history" id="historyList">
+      {% if chat_history %}
+      <div class="history-item active">
+        <div class="history-item-main">
+          <svg class="history-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="history-item-title">{{ chat_topic or "Active conversation" }}</span>
         </div>
+        <div class="history-item-meta">
+          <span class="turn-badge">{{ chat_history|length }}t</span>
+        </div>
+      </div>
+      {% else %}
+      <div class="history-empty">Saved conversation threads appear here with predicted topics.</div>
+      {% endif %}
+    </div>
 
-        {% endif %}
+    <div class="sidebar-footer">
+      <span>Saved locally</span>
+      <span class="mono">Multi-turn</span>
+    </div>
+  </aside>
 
+  <main class="main">
+    <header class="header">
+      <div class="header-left">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">History</button>
+        <span class="active-topic-title" id="activeTopicTitle">{{ chat_topic if chat_history else "New conversation" }}</span>
+      </div>
+      <span class="header-meta">LLM Inference Workbench</span>
+    </header>
+
+    <div class="chat-container" id="chatContainer">
+      {% if chat_history %}
+        {% for chat in chat_history %}
+        <div class="user-msg">
+          <span class="msg-role">You</span><br>{{ chat.user }}
+        </div>
+        <div class="bot-msg">
+          <span class="msg-role">Intel Assistant</span><br>{{ chat.bot }}
+        </div>
+        {% endfor %}
+      {% else %}
+      <div class="welcome">
+        <h1>Engineering and AI assistant</h1>
+        <p>
+          Ask technical questions about Intel Core and NPU hardware, Python backend debugging, machine learning systems, or cloud architecture. Each multi-turn thread is saved under one predicted topic.
+        </p>
+        <div class="starter-grid">
+          <button type="button" class="starter-chip" data-prompt="Explain how Intel Core Ultra NPU and Arc GPU accelerate local AI workloads.">Intel Core &amp; NPU architecture</button>
+          <button type="button" class="starter-chip" data-prompt="How do I debug Flask session cookie persistence issues in Python?">Python Flask debugging</button>
+          <button type="button" class="starter-chip" data-prompt="Compare transformer self-attention latency on CPU vs NPU inference.">Transformer inference latency</button>
+        </div>
+        <span class="kbd-hint">Press Enter to send</span>
+      </div>
+      {% endif %}
     </div>
 
     <div id="loading">
-        <span>Generating response</span>
+      <span>Generating response...</span>
     </div>
 
-    <form action="/chat"
-    method="POST"
-    id="chatForm">
-
-        <div class="input-area">
-
-            <input
-            type="text"
-            name="message"
-            placeholder="Ask a question"
-            required>
-
-            <button type="submit">
-                <span>Send</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            </button>
-
-        </div>
-
+    <form action="/chat" method="POST" id="chatForm">
+      <div class="input-area">
+        <input
+          type="text"
+          name="message"
+          id="messageInput"
+          placeholder="Ask a question"
+          autocomplete="off"
+          required>
+        <button type="submit" id="sendBtn">
+          <span>Send</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </div>
     </form>
+  </main>
 
-</div>
+  <script>
+    window.__SERVER_SESSION__ = {
+      history: {{ chat_history|tojson|safe }},
+      topic: {{ chat_topic|tojson|safe }}
+    };
+  </script>
 
-<script>
-const HF_CHAT_SPACES = [
-  "https://huggingface-projects-llama-3-2-3b-instruct.hf.space",
-  "https://huggingface-projects-gemma-2-2b-it.hf.space"
-];
+  <script>
+    const HF_CHAT_SPACES = [
+      "https://huggingface-projects-llama-3-2-3b-instruct.hf.space",
+      "https://huggingface-projects-gemma-2-2b-it.hf.space"
+    ];
 
-function appendMessage(role, label, text) {
-  const container = document.querySelector(".chat-container");
-  const welcome = container.querySelector(".welcome");
-  if (welcome) welcome.remove();
-  const div = document.createElement("div");
-  div.className = role === "user" ? "user-msg" : "bot-msg";
-  const tag = document.createElement("span");
-  tag.className = "msg-role";
-  tag.textContent = label;
-  div.appendChild(tag);
-  div.appendChild(document.createElement("br"));
-  div.appendChild(document.createTextNode(text));
-  container.appendChild(div);
-  container.scrollTop = container.scrollHeight;
+    const STORAGE_THREADS_KEY = "intel_ai_threads_v1";
+    const STORAGE_ACTIVE_KEY = "intel_ai_active_thread_id_v1";
 
-  if (role === "user") {
-    const hist = document.querySelector(".history");
-    const first = hist.querySelector(".history-item");
-    if (first && first.textContent.includes("New conversation")) first.remove();
-    const item = document.createElement("div");
-    item.className = "history-item";
-    item.textContent = text.slice(0, 25);
-    hist.appendChild(item);
-  }
-}
+    const GREETING_SET = new Set([
+      "hi", "hello", "hey", "greetings", "good morning", "good afternoon",
+      "good evening", "thanks", "thank you", "ok", "okay", "cool", "sure"
+    ]);
 
-async function tryDirectHFLlm(message) {
-  const prompt = `You are Intel AI Assistant, a smart, concise assistant. Answer clearly:\n\nQuestion: ${message}\nAnswer:`;
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 9000);
-  try {
-    const reqs = HF_CHAT_SPACES.map(async (base) => {
-      const r1 = await fetch(`${base}/gradio_api/call/generate`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: [prompt, 320, 0.6, 0.9, 50, 1.15] }),
-        signal: ctrl.signal
-      });
-      if (!r1.ok) throw new Error("init fail");
-      const { event_id } = await r1.json();
-      if (!event_id) throw new Error("no id");
-      const r2 = await fetch(`${base}/gradio_api/call/generate/${event_id}`, { signal: ctrl.signal });
-      if (!r2.ok) throw new Error("sse fail");
-      const txt = await r2.text();
-      let lastEv = "", lastData = "";
-      for (const ln of txt.split(/\r?\n/)) {
-        if (ln.startsWith("event:")) lastEv = ln.slice(6).trim();
-        else if (ln.startsWith("data:")) lastData = ln.slice(5).trim();
+    const STOP_WORDS = new Set([
+      "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "could",
+      "did", "do", "does", "explain", "for", "from", "get", "give", "had",
+      "has", "have", "help", "how", "i", "if", "in", "into", "is", "it",
+      "its", "just", "know", "like", "make", "me", "more", "my", "need",
+      "of", "on", "or", "our", "please", "show", "so", "some", "tell",
+      "that", "the", "their", "them", "then", "there", "these", "they",
+      "this", "to", "us", "use", "using", "want", "was", "we", "what",
+      "when", "where", "which", "who", "why", "will", "with", "would", "you", "your"
+    ]);
+
+    const ACRONYMS = {
+      ai: "AI", ml: "ML", npu: "NPU", cpu: "CPU", gpu: "GPU", api: "API",
+      llm: "LLM", llms: "LLMs", sql: "SQL", css: "CSS", html: "HTML",
+      json: "JSON", http: "HTTP", jwt: "JWT", oauth: "OAuth", rag: "RAG",
+      ui: "UI", ux: "UX", sdk: "SDK", cli: "CLI", cors: "CORS", x86: "x86"
+    };
+
+    const TOPIC_RULES = [
+      ["Intel Core & NPU Architecture", [], ["core ultra", "npu", "neural processing", "lunar lake", "arrow lake", "meteor lake", "openvino"], 1, 10],
+      ["Intel Xeon Server CPUs", [], ["xeon", "server cpu", "granite rapids", "emerald rapids", "data center"], 1, 9],
+      ["Intel Arc GPU & Graphics", [], ["intel arc", "xess", "arc gpu", "ray tracing"], 1, 9],
+      ["Intel Processor Architecture", [], ["intel", "processor", "microarchitecture", "hyper-threading", "x86", "cpu cache"], 1, 4],
+      ["Python Flask Debugging", ["flask"], ["debug", "debugging", "bug", "traceback", "error", "exception", "session", "cookie", "cors", "werkzeug", "500", "404", "fix"], 1, 10],
+      ["Python Flask Web API", ["flask"], ["flask", "jinja", "blueprint", "route", "render_template"], 1, 6],
+      ["Python FastAPI Backend", [], ["fastapi", "uvicorn", "pydantic", "asgi", "starlette"], 1, 7],
+      ["Python Data Engineering", ["python", "pandas", "numpy"], ["pandas", "numpy", "dataframe", "matplotlib", "etl", "csv"], 1, 6],
+      ["Python Software Engineering", [], ["python", "pip", "virtualenv", "pytest", "asyncio"], 1, 3],
+      ["LLM & Transformer Architecture", [], ["transformer", "self-attention", "attention", "llm", "gpt", "fine-tuning", "rag", "embedding", "tokenization", "huggingface"], 1, 6],
+      ["Deep Learning & Neural Nets", [], ["pytorch", "tensorflow", "neural network", "backpropagation", "gradient descent", "deep learning"], 1, 5],
+      ["Machine Learning Modeling", [], ["machine learning", "scikit-learn", "random forest", "isolation forest", "classification", "regression", "tf-idf"], 1, 4],
+      ["Frontend Web Development", [], ["javascript", "typescript", "react", "next.js", "html", "css", "localstorage"], 1, 4],
+      ["Database Design & Queries", [], ["sql", "postgresql", "mysql", "sqlite", "mongodb", "redis", "database", "schema"], 1, 4],
+      ["Cloud & Serverless Deployment", [], ["vercel", "serverless", "docker", "kubernetes", "aws"], 1, 4],
+      ["Security & Authentication", [], ["jwt", "oauth", "authentication", "encryption", "tls", "vulnerability"], 1, 4],
+      ["Algorithms & Systems Design", [], ["algorithm", "data structure", "big o", "concurrency", "binary tree"], 1, 4]
+    ];
+
+    let threads = [];
+    let activeThreadId = null;
+    let isSubmitting = false;
+
+    function predictTopicFallback(messages, fallbackText = "") {
+      const userTurns = (Array.isArray(messages) ? messages : [])
+        .map((m) => (m && m.user ? String(m.user).trim() : ""))
+        .filter(Boolean);
+      if (fallbackText && (!userTurns.length || userTurns[userTurns.length - 1] !== fallbackText.trim())) {
+        userTurns.push(fallbackText.trim());
       }
-      if (lastEv === "complete" && lastData) {
-        const parsed = JSON.parse(lastData);
-        if (Array.isArray(parsed) && typeof parsed[0] === "string" && parsed[0].trim()) {
-          return parsed[0].trim();
+      if (!userTurns.length) return "New conversation";
+
+      const substantive = userTurns.filter((t) => {
+        const norm = t.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+        return norm && !GREETING_SET.has(norm);
+      });
+      if (!substantive.length) return "General Technical Inquiry";
+
+      const combined = substantive.join(" ").toLowerCase();
+      let bestTopic = "";
+      let bestScore = 0;
+      for (const [title, requiredAny, keywords, minHits, weight] of TOPIC_RULES) {
+        if (requiredAny.length && !requiredAny.some((req) => combined.includes(req))) continue;
+        const hits = keywords.reduce((acc, kw) => acc + (combined.includes(kw) ? 1 : 0), 0);
+        if (hits >= minHits) {
+          const score = weight + hits * 3;
+          if (score > bestScore) {
+            bestScore = score;
+            bestTopic = title;
+          }
         }
       }
-      throw new Error("no complete output");
-    });
-    const answer = await Promise.any(reqs);
-    ctrl.abort();
-    return answer;
-  } finally {
-    clearTimeout(timer);
-  }
-}
+      if (bestTopic) return bestTopic;
 
-async function pollHordeText(jobId) {
-  for (let i = 0; i < 20; i++) {
-    await new Promise(r => setTimeout(r, 1500));
-    const r = await fetch(`/api/chat/status/${jobId}`);
-    const st = await r.json();
-    if (st.done && st.reply) return st.reply;
-  }
-  return "";
-}
-
-document.getElementById("chatForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-  const input = this.querySelector('input[name="message"]');
-  const msg = input.value.trim();
-  if (!msg) return;
-
-  const loading = document.getElementById("loading");
-  loading.style.display = "flex";
-  input.value = "";
-  appendMessage("user", "You", msg);
-
-  let reply = "";
-  let savedServerSide = false;
-  try {
-    reply = await tryDirectHFLlm(msg);
-  } catch (_) {}
-
-  if (!reply) {
-    try {
-      const startRes = await fetch("/api/chat/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: msg })
-      });
-      const startData = await startRes.json();
-      if (startData.done && startData.reply) {
-        reply = startData.reply;
-        savedServerSide = true;
-      } else if (startData.job_id) {
-        reply = await pollHordeText(startData.job_id);
+      const rawTokens = substantive.join(" ").match(/[a-zA-Z0-9][a-zA-Z0-9+\-.#]{1,}/g) || [];
+      const filtered = [];
+      for (const tok of rawTokens) {
+        const low = tok.toLowerCase().replace(/^[.-]+|[.-]+$/g, "");
+        if (!low || STOP_WORDS.has(low) || /^\d+$/.test(low)) continue;
+        filtered.push(low);
       }
-    } catch (_) {}
-  }
-
-  if (!reply) {
-    try {
-      const fb = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: msg })
-      });
-      const fbData = await fb.json();
-      reply = fbData.reply || "Intel AI Assistant is ready to help!";
-      savedServerSide = true;
-    } catch (_) {
-      reply = "Unable to reach inference backend. Please retry.";
+      if (!filtered.length) {
+        const head = substantive[0];
+        return head.length > 36 ? head.slice(0, 34) + "..." : head;
+      }
+      const freq = {};
+      const uniq = [];
+      for (const w of filtered) {
+        if (!freq[w]) uniq.push(w);
+        freq[w] = (freq[w] || 0) + 1;
+      }
+      const topSet = new Set(
+        [...uniq].sort((a, b) => freq[b] - freq[a] || uniq.indexOf(a) - uniq.indexOf(b)).slice(0, 4)
+      );
+      const chosen = uniq.filter((w) => topSet.has(w)).slice(0, 4);
+      const formatted = chosen.map((w) => ACRONYMS[w] || (w.charAt(0).toUpperCase() + w.slice(1)));
+      let title = formatted.join(" ");
+      if (title.length > 38) title = formatted.slice(0, 3).join(" ");
+      return title || "General Technical Inquiry";
     }
-  }
 
-  if (reply && !savedServerSide) {
-    fetch("/api/chat/save", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user: msg, bot: reply })
-    }).catch(() => {});
-  }
+    function loadThreadsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_THREADS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        threads = Array.isArray(parsed)
+          ? parsed.filter((t) => t && typeof t.id === "string" && Array.isArray(t.messages))
+          : [];
+        const savedActive = localStorage.getItem(STORAGE_ACTIVE_KEY);
+        activeThreadId = savedActive && threads.some((t) => t.id === savedActive) ? savedActive : null;
+      } catch (_) {
+        threads = [];
+        activeThreadId = null;
+      }
+    }
 
-  appendMessage("bot", "Intel Assistant", reply);
-  loading.style.display = "none";
-});
-</script>
+    function persistThreads() {
+      try {
+        localStorage.setItem(STORAGE_THREADS_KEY, JSON.stringify(threads));
+        localStorage.setItem(STORAGE_ACTIVE_KEY, activeThreadId || "");
+      } catch (_) {}
+    }
+
+    function getActiveThread() {
+      if (!activeThreadId) return null;
+      return threads.find((t) => t.id === activeThreadId) || null;
+    }
+
+    function createThread(initialUserMsg) {
+      const id = "thr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const thread = {
+        id,
+        topic: predictTopicFallback([{ user: initialUserMsg }]),
+        messages: [],
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      threads.unshift(thread);
+      activeThreadId = id;
+      persistThreads();
+      return thread;
+    }
+
+    function moveThreadToTop(threadId) {
+      const idx = threads.findIndex((t) => t.id === threadId);
+      if (idx > 0) {
+        const [item] = threads.splice(idx, 1);
+        threads.unshift(item);
+      }
+    }
+
+    function renderWelcomeView() {
+      const container = document.getElementById("chatContainer");
+      container.innerHTML = `
+        <div class="welcome">
+          <h1>Engineering and AI assistant</h1>
+          <p>
+            Ask technical questions about Intel Core and NPU hardware, Python backend debugging, machine learning systems, or cloud architecture. Each multi-turn thread is saved under one predicted topic.
+          </p>
+          <div class="starter-grid">
+            <button type="button" class="starter-chip" data-prompt="Explain how Intel Core Ultra NPU and Arc GPU accelerate local AI workloads.">Intel Core &amp; NPU architecture</button>
+            <button type="button" class="starter-chip" data-prompt="How do I debug Flask session cookie persistence issues in Python?">Python Flask debugging</button>
+            <button type="button" class="starter-chip" data-prompt="Compare transformer self-attention latency on CPU vs NPU inference.">Transformer inference latency</button>
+          </div>
+          <span class="kbd-hint">Press Enter to send</span>
+        </div>
+      `;
+      bindStarterChips();
+    }
+
+    function createBubble(role, label, text) {
+      const div = document.createElement("div");
+      div.className = role === "user" ? "user-msg" : "bot-msg";
+      const tag = document.createElement("span");
+      tag.className = "msg-role";
+      tag.textContent = label;
+      div.appendChild(tag);
+      div.appendChild(document.createElement("br"));
+      div.appendChild(document.createTextNode(text));
+      return div;
+    }
+
+    function appendMessageBubble(role, label, text) {
+      const container = document.getElementById("chatContainer");
+      const welcome = container.querySelector(".welcome");
+      if (welcome) welcome.remove();
+      container.appendChild(createBubble(role, label, text));
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderActiveConversation() {
+      const container = document.getElementById("chatContainer");
+      const topicEl = document.getElementById("activeTopicTitle");
+      const active = getActiveThread();
+
+      if (!active || !active.messages.length) {
+        renderWelcomeView();
+        if (topicEl) topicEl.textContent = "New conversation";
+        return;
+      }
+
+      if (topicEl) topicEl.textContent = active.topic || "Conversation";
+      container.innerHTML = "";
+      for (const turn of active.messages) {
+        if (turn.user) container.appendChild(createBubble("user", "You", turn.user));
+        if (turn.bot) container.appendChild(createBubble("bot", "Intel Assistant", turn.bot));
+      }
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById("historyList");
+      const countEl = document.getElementById("threadCount");
+      const nonEmptyThreads = threads.filter((t) => Array.isArray(t.messages) && t.messages.length > 0);
+      if (countEl) {
+        countEl.textContent = nonEmptyThreads.length + (nonEmptyThreads.length === 1 ? " thread" : " threads");
+      }
+
+      if (!nonEmptyThreads.length) {
+        list.innerHTML = '<div class="history-empty">Saved conversation threads appear here with predicted topics.</div>';
+        return;
+      }
+
+      list.innerHTML = "";
+      for (const thread of nonEmptyThreads) {
+        const item = document.createElement("div");
+        item.className = "history-item" + (thread.id === activeThreadId ? " active" : "");
+        item.setAttribute("data-thread-id", thread.id);
+        item.title = thread.topic || "Conversation";
+
+        const main = document.createElement("div");
+        main.className = "history-item-main";
+        main.innerHTML = '<svg class="history-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "history-item-title";
+        titleSpan.textContent = thread.topic || "Conversation";
+        main.appendChild(titleSpan);
+
+        const meta = document.createElement("div");
+        meta.className = "history-item-meta";
+        const badge = document.createElement("span");
+        badge.className = "turn-badge";
+        badge.textContent = thread.messages.length + "t";
+        meta.appendChild(badge);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "delete-thread-btn";
+        delBtn.title = "Delete thread";
+        delBtn.setAttribute("aria-label", "Delete conversation thread");
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          deleteThread(thread.id);
+        });
+        meta.appendChild(delBtn);
+
+        item.appendChild(main);
+        item.appendChild(meta);
+        item.addEventListener("click", () => selectThread(thread.id));
+        list.appendChild(item);
+      }
+    }
+
+    async function syncServerSession(thread) {
+      try {
+        if (!thread || !thread.messages.length) {
+          await fetch("/clear?format=json");
+          return;
+        }
+        await fetch("/api/session/restore", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: thread.messages,
+            topic: thread.topic
+          })
+        });
+      } catch (_) {}
+    }
+
+    async function selectThread(threadId) {
+      const target = threads.find((t) => t.id === threadId);
+      if (!target) return;
+      activeThreadId = target.id;
+      persistThreads();
+      renderSidebar();
+      renderActiveConversation();
+      document.getElementById("sidebar").classList.remove("open");
+      await syncServerSession(target);
+    }
+
+    async function deleteThread(threadId) {
+      threads = threads.filter((t) => t.id !== threadId);
+      if (activeThreadId === threadId) {
+        activeThreadId = null;
+        await syncServerSession(null);
+      }
+      persistThreads();
+      renderSidebar();
+      renderActiveConversation();
+    }
+
+    async function startNewSession(e) {
+      if (e) e.preventDefault();
+      // Keep finished thread cleanly persisted in localStorage; clear only active selection
+      activeThreadId = null;
+      persistThreads();
+      renderSidebar();
+      renderActiveConversation();
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("messageInput").focus();
+      await syncServerSession(null);
+    }
+
+    function reconcileServerBootstrap() {
+      const boot = window.__SERVER_SESSION__ || {};
+      const serverHist = Array.isArray(boot.history) ? boot.history : [];
+      if (!serverHist.length) return;
+
+      const latestServerLast = serverHist[serverHist.length - 1];
+      const existingMatch = threads.find((t) => {
+        if (!t.messages.length) return false;
+        const last = t.messages[t.messages.length - 1];
+        return last.user === latestServerLast.user && last.bot === latestServerLast.bot;
+      });
+
+      if (existingMatch) {
+        activeThreadId = existingMatch.id;
+        if (boot.topic && boot.topic !== "New conversation") {
+          existingMatch.topic = boot.topic;
+        }
+      } else {
+        const id = "thr_srv_" + Date.now();
+        threads.unshift({
+          id,
+          topic: (boot.topic && boot.topic !== "New conversation")
+            ? boot.topic
+            : predictTopicFallback(serverHist),
+          messages: serverHist,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        });
+        activeThreadId = id;
+      }
+      persistThreads();
+    }
+
+    async function refreshTopicFromServer(thread) {
+      if (!thread || !thread.messages.length) return;
+      try {
+        const res = await fetch("/api/topic", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: thread.messages })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.topic && data.topic !== "New conversation") {
+            thread.topic = data.topic;
+            persistThreads();
+            renderSidebar();
+            const topicEl = document.getElementById("activeTopicTitle");
+            if (topicEl && activeThreadId === thread.id) topicEl.textContent = thread.topic;
+            return;
+          }
+        }
+      } catch (_) {}
+      thread.topic = predictTopicFallback(thread.messages);
+      persistThreads();
+      renderSidebar();
+    }
+
+    async function tryDirectHFLlm(message, history) {
+      const ctx = (history || [])
+        .slice(-3)
+        .filter((t) => t.user && t.bot)
+        .map((t) => `User: ${t.user}\nAssistant: ${t.bot}`)
+        .join("\n");
+      const prompt = `You are Intel AI Assistant, a smart, concise assistant. Answer clearly:\n\n${ctx ? ctx + "\n" : ""}User: ${message}\nAssistant:`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 9000);
+      try {
+        const reqs = HF_CHAT_SPACES.map(async (base) => {
+          const r1 = await fetch(`${base}/gradio_api/call/generate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ data: [prompt, 320, 0.6, 0.9, 50, 1.15] }),
+            signal: ctrl.signal
+          });
+          if (!r1.ok) throw new Error("init fail");
+          const { event_id } = await r1.json();
+          if (!event_id) throw new Error("no id");
+          const r2 = await fetch(`${base}/gradio_api/call/generate/${event_id}`, { signal: ctrl.signal });
+          if (!r2.ok) throw new Error("sse fail");
+          const txt = await r2.text();
+          let lastEv = "", lastData = "";
+          for (const ln of txt.split(/\r?\n/)) {
+            if (ln.startsWith("event:")) lastEv = ln.slice(6).trim();
+            else if (ln.startsWith("data:")) lastData = ln.slice(5).trim();
+          }
+          if (lastEv === "complete" && lastData) {
+            const parsed = JSON.parse(lastData);
+            if (Array.isArray(parsed) && typeof parsed[0] === "string" && parsed[0].trim()) {
+              return parsed[0].trim();
+            }
+          }
+          throw new Error("no complete output");
+        });
+        const answer = await Promise.any(reqs);
+        ctrl.abort();
+        return answer;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function pollHordeText(jobId) {
+      for (let i = 0; i < 20; i++) {
+        await new Promise((r) => setTimeout(r, 1500));
+        const r = await fetch(`/api/chat/status/${jobId}`);
+        const st = await r.json();
+        if (st.done && st.reply) return st.reply;
+      }
+      return "";
+    }
+
+    async function handlePromptSubmit(msg) {
+      if (!msg || isSubmitting) return;
+      isSubmitting = true;
+
+      const sendBtn = document.getElementById("sendBtn");
+      const loading = document.getElementById("loading");
+      sendBtn.disabled = true;
+      loading.style.display = "flex";
+
+      let thread = getActiveThread();
+      if (!thread) {
+        thread = createThread(msg);
+      } else {
+        moveThreadToTop(thread.id);
+      }
+
+      const priorHistory = thread.messages.filter((m) => m.user && m.bot);
+      const turnRecord = { user: msg, bot: "" };
+      thread.messages.push(turnRecord);
+      thread.topic = predictTopicFallback(thread.messages);
+      thread.updatedAt = Date.now();
+      persistThreads();
+
+      appendMessageBubble("user", "You", msg);
+      renderSidebar();
+      const topicEl = document.getElementById("activeTopicTitle");
+      if (topicEl) topicEl.textContent = thread.topic;
+
+      let reply = "";
+      let savedServerSide = false;
+      let serverTopic = "";
+
+      try {
+        reply = await tryDirectHFLlm(msg, priorHistory);
+      } catch (_) {}
+
+      if (!reply) {
+        try {
+          const startRes = await fetch("/api/chat/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: msg, history: priorHistory })
+          });
+          const startData = await startRes.json();
+          if (startData.topic) serverTopic = startData.topic;
+          if (startData.done && startData.reply) {
+            reply = startData.reply;
+            savedServerSide = true;
+          } else if (startData.job_id) {
+            reply = await pollHordeText(startData.job_id);
+          }
+        } catch (_) {}
+      }
+
+      if (!reply) {
+        try {
+          const fb = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: msg, history: priorHistory })
+          });
+          const fbData = await fb.json();
+          reply = fbData.reply || "Intel AI Assistant is ready to help.";
+          if (fbData.topic) serverTopic = fbData.topic;
+          savedServerSide = true;
+        } catch (_) {
+          reply = "Unable to reach inference backend. Please retry.";
+        }
+      }
+
+      turnRecord.bot = reply;
+      thread.updatedAt = Date.now();
+
+      if (reply && !savedServerSide) {
+        try {
+          const saveRes = await fetch("/api/chat/save", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ user: msg, bot: reply, history: priorHistory })
+          });
+          if (saveRes.ok) {
+            const saveData = await saveRes.json();
+            if (saveData.topic) serverTopic = saveData.topic;
+          }
+        } catch (_) {}
+      }
+
+      if (serverTopic && serverTopic !== "New conversation") {
+        thread.topic = serverTopic;
+      } else {
+        await refreshTopicFromServer(thread);
+      }
+
+      persistThreads();
+      appendMessageBubble("bot", "Intel Assistant", reply);
+      renderSidebar();
+      if (topicEl && activeThreadId === thread.id) topicEl.textContent = thread.topic;
+
+      loading.style.display = "none";
+      sendBtn.disabled = false;
+      isSubmitting = false;
+    }
+
+    function bindStarterChips() {
+      document.querySelectorAll(".starter-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prompt = btn.getAttribute("data-prompt") || "";
+          if (!prompt) return;
+          document.getElementById("messageInput").value = "";
+          handlePromptSubmit(prompt);
+        });
+      });
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const input = document.getElementById("messageInput");
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+      await handlePromptSubmit(msg);
+    });
+
+    document.getElementById("newSessionBtn").addEventListener("click", startNewSession);
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadThreadsFromStorage();
+      reconcileServerBootstrap();
+      renderSidebar();
+      renderActiveConversation();
+      bindStarterChips();
+      const active = getActiveThread();
+      if (active && active.messages.length) {
+        syncServerSession(active);
+      }
+    });
+  </script>
 
 </body>
-
 </html>
